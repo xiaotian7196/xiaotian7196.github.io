@@ -1,0 +1,110 @@
+<!doctype html>
+<html data-theme="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="Xiaotian 的看番记录单：日漫、剧场版与国漫列表" name="description">
+    <meta content="#050505" name="theme-color">
+    <title>看番记录单 | xiaotian7196</title>
+    <link href="/assets/images/favicon.png" rel="icon" type="image/png">
+    <script defer src="/assets/vendor/sakana-redock/sakana-redock.umd.min.js"></script>
+  <script type="module" crossorigin src="/assets/anime-NtnownAE.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/site-tdtTr4Df.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-CYZjkEPk.css">
+  <link rel="stylesheet" crossorigin href="/assets/anime-CcPf8PvB.css">
+</head>
+<body class="anime-page">
+<a class="skip-link" data-i18n="animeSkip" href="#anime-list">跳到番剧列表</a>
+
+<div class="floating-controls">
+    <div aria-label="Language" class="language-switcher" role="group">
+        <button aria-pressed="true" data-lang="zh" type="button">中</button>
+        <button aria-pressed="false" data-lang="en" type="button">EN</button>
+        <button aria-pressed="false" data-lang="ja" type="button">日</button>
+    </div>
+    <button aria-label="切换到白天模式" class="theme-toggle" data-i18n-aria="themeToLight" type="button">
+        <svg aria-hidden="true" class="sun-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+        </svg>
+        <svg aria-hidden="true" class="moon-icon" viewBox="0 0 24 24">
+            <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"></path>
+        </svg>
+    </button>
+</div>
+
+<header class="anime-topbar">
+    <a class="brand-mark" href="index.html">
+    </a>
+    <nav aria-label="Site" class="anime-nav">
+        <a data-i18n="animeHome" href="index.html">主页</a>
+        <a data-i18n="projectsPageLink" href="projects.html">我的项目</a>
+        <a aria-current="page" data-i18n="animePageLink" href="anime.html">看番记录</a>
+        <a data-i18n="liveryPageLink" href="livery.html">涂装站</a>
+    </nav>
+</header>
+
+<main id="main">
+    <section class="section anime-list-section" id="anime-list">
+        <div aria-hidden="true" class="section-index"></div>
+        <div class="section-heading heading-wide">
+            <h2 data-i18n="animeListTitle">我看过的番！</h2>
+        </div>
+
+        <div class="anime-toolbar">
+            <div aria-label="Filter" class="anime-filter" role="group">
+                <button aria-pressed="true" class="anime-chip is-active" data-filter="all" type="button">
+                    <span data-i18n="animeFilterAll">全部</span>
+                    <b data-count="all">0</b>
+                </button>
+                <button aria-pressed="false" class="anime-chip" data-filter="tv" type="button">
+                    <span data-i18n="animeCatTv">日漫</span>
+                    <b data-count="tv">0</b>
+                </button>
+                <button aria-pressed="false" class="anime-chip" data-filter="movie" type="button">
+                    <span data-i18n="animeCatMovie">剧场版</span>
+                    <b data-count="movie">0</b>
+                </button>
+                <button aria-pressed="false" class="anime-chip" data-filter="cn" type="button">
+                    <span data-i18n="animeCatCn">国漫</span>
+                    <b data-count="cn">0</b>
+                </button>
+            </div>
+        </div>
+
+        <p class="anime-result-line">
+            <span></span>
+            <button class="anime-reset" data-i18n="animeReset" hidden type="button">清除筛选</button>
+        </p>
+
+        <div class="anime-groups" id="anime-groups">
+            <p class="anime-loading" data-i18n="animeLoading">正在载入清单…</p>
+            <noscript>
+                <p class="anime-loading">此页面需要启用 JavaScript 才能显示番剧清单。</p>
+            </noscript>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-main">
+        <div class="friend-links">
+            <span data-i18n="friends">友情链接</span>
+            <a href="https://starneko.com/" rel="noopener noreferrer" target="_blank">浅羽星晚</a>
+            <a href="https://www.jurina.org/" rel="noopener noreferrer" target="_blank">愛する人!</a>
+        </div>
+    </div>
+    <p class="sakana-notice">
+        <span data-i18n="animeDataNote">中文名为 B 站常用译名，日文名为官方原名；英文界面下同样显示日文原名。</span>
+        <br>
+        <span data-i18n="animeUpdatedLabel">最后整理于</span>
+        <span id="anime-updated">--</span>
+        <span>·</span>
+        <span>© <span id="current-year">2026</span> xiaotian7196</span>
+        <br>
+    </p>
+    <p class="sakana-notice"><span data-i18n="sakanaNotice">本站使用 </span><a href="https://github.com/lpxlpx7/sakana-widget-redock" rel="noopener noreferrer" target="_blank">Sakana! Widget ReDock</a><span data-i18n="sakanaBasedOn">（基于 </span><a href="https://github.com/dsrkafuu/sakana-widget" rel="noopener noreferrer" target="_blank">Sakana! Widget</a><span data-i18n="sakanaLicense"> 二次开发），以 </span><a href="https://github.com/lpxlpx7/sakana-widget-redock/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">MIT License</a><span data-i18n="sakanaArt"> 发布。角色图片 © 大伏アオ，请勿商用。</span></p>
+</footer>
+
+</body>
+</html>
