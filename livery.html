@@ -6,12 +6,9 @@
     <meta content="#050505" name="theme-color">
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <title>模拟飞行涂装站 | xiaotian7196</title>
-    <link href="assets/images/favicon.png" rel="icon" type="image/png">
-    <link href="styles.css" rel="stylesheet">
-    <link href="livery.css" rel="stylesheet">
-    <script defer src="assets/vendor/sakana-redock/sakana-redock.umd.min.js"></script>
-    <script defer src="script.js"></script>
-    <script defer src="livery.js"></script>
+    <link href="/assets/images/favicon.png" rel="icon" type="image/png">
+    <script defer src="/assets/vendor/sakana-redock/sakana-redock.umd.min.js"></script>
+    <script type="module" src="/src/livery.ts"></script>
 </head>
 <body class="livery-page">
 <a class="skip-link" data-i18n="liverySkip" href="#livery-list">跳到涂装列表</a>
@@ -32,6 +29,8 @@
     <a class="brand-mark" href="index.html"><span class="brand-dot"></span><span></span></a>
     <nav aria-label="Site" class="livery-nav">
         <a data-i18n="liveryHome" href="index.html">主页</a>
+        <a data-i18n="projectsPageLink" href="projects.html">我的项目</a>
+        <a data-i18n="animePageLink" href="anime.html">看番记录</a>
         <a aria-current="page" data-i18n="liveryPageLink" href="livery.html">涂装站</a>
         <a data-i18n="liveryRepo" href="https://github.com/xiaotian7196/LiveryAPI" rel="noopener noreferrer" target="_blank">API 仓库 ↗</a>
     </nav>
@@ -42,7 +41,6 @@
         <div aria-hidden="true" class="section-index"></div>
         <div class="section-heading heading-wide">
             <div>
-                
                 <h2 data-i18n="liveryListTitle">涂装列表</h2>
             </div>
         </div>

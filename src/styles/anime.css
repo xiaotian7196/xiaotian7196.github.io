@@ -36,6 +36,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 22px;
+    padding-right: 196px;
     font-size: 13px;
     font-weight: 750;
 }
@@ -448,11 +449,12 @@
 
 @media (max-width: 780px) {
     .anime-topbar {
-        padding: 22px 20px 18px;
+        padding: 68px 20px 18px;
     }
 
     .anime-nav {
         gap: 16px;
+        padding-right: 0;
     }
 
     .anime-hero {

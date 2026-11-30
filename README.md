@@ -5,6 +5,7 @@
 ## 页面
 
 - `index.html`：个人主页
+- `projects.html`：我的项目（Narita Taxi Guide、Haneda Taxi Guide、Modern Strips）
 - `anime.html`：看番记录单
 - `livery.html`：模拟飞行涂装站
 
@@ -14,14 +15,14 @@
 - 中文、英文、日文界面切换
 - 响应式布局
 - 页面滚动动画
-- Sakana Widget 组件
+- Sakana! Widget ReDock 组件
 
 ## 模拟飞行涂装站
 
 涂装站页面位于 `livery.html`，对应样式和交互代码为：
 
-- `livery.css`
-- `livery.js`
+- `src/styles/livery.css`
+- `src/livery.ts`
 
 涂装站提供以下功能：
 
@@ -100,18 +101,31 @@ API 项目的详细部署和接口说明请参考该仓库中的 README。
 
 当 API 正常恢复后，刷新页面或重新执行搜索、筛选操作即可重新加载真实数据。
 
-## 本地预览
+## 开发与构建
 
-这是一个静态网站，可以使用任意静态文件服务器预览。例如：
+本项目使用 **Vite + TypeScript**（多页应用）构建，包管理器为 `pnpm`：
 
 ```bash
-npx serve .
+pnpm install
+pnpm dev          # 启动本地开发服务器
+pnpm typecheck    # TypeScript 严格类型检查
+pnpm build        # 类型检查并构建静态产物到 dist/
+pnpm preview      # 本地预览构建后的生产版本
+pnpm deploy:pages # 构建并将 dist/ 发布到 gh-pages 分支
 ```
 
-然后访问：
+执行 `pnpm deploy:pages` 会自动构建并将 `dist/`（含 `CNAME` 与 `.nojekyll`）发布到 `gh-pages` 分支；在仓库 **Settings → Pages** 中将部署分支设为 `gh-pages` (`/ (root)`) 即可上线。
+
+### 目录结构
 
 ```text
-http://localhost:3000/livery.html
+index.html / projects.html / anime.html / livery.html   多页 HTML 入口
+src/
+  main.ts / projects.ts / anime.ts / livery.ts          页面入口脚本（TypeScript）
+  site.ts                                               主题、多语言、时钟、滚动动效与 Sakana ReDock
+  data/                                                 项目清单与番剧离线回退数据
+  types/                                                全站 TypeScript 类型定义
+  styles/                                               各页面样式表
+public/
+  CNAME / .nojekyll / anime-data.json / assets/         静态资源与构建直出文件
 ```
-
-直接双击 HTML 文件也可以查看静态内容，但部分 `fetch` 请求可能会受到浏览器跨域或本地文件安全策略限制，推荐使用静态服务器打开。

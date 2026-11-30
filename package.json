@@ -1,0 +1,19 @@
+{
+  "name": "xiaotian7196-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal homepage of xiaotian7196 (xn--3ckue.jp)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
