@@ -72,7 +72,7 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     liverySource: "数据接口",
   },
   en: {
-    documentTitle: "欢迎来到我的主页! | xiaotian7196",
+    documentTitle: "Welcome to my homepage! | xiaotian7196",
     description: "The personal site of Xiaotian",
     skip: "Skip to main content",
     navAbout: "About",
@@ -143,7 +143,7 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     liverySource: "Data API",
   },
   ja: {
-    documentTitle: "欢迎来到我的主页! | xiaotian7196",
+    documentTitle: "私のホームページへようこそ! | xiaotian7196",
     description: "Xiaotianの個人サイト",
     skip: "メインコンテンツへ移動",
     navAbout: "プロフィール",
