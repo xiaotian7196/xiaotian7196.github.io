@@ -8,20 +8,15 @@ export type ProjectAccent = "jpntaxi" | "strips";
 
 export interface ProjectLocalizedCopy {
   title: string;
-  sub: string;
   description: string;
-  scope: string;
-  data: string;
   stack: string;
 }
 
 export interface ProjectItem {
   id: string;
-  index: string;
   accent: ProjectAccent;
   category: ProjectCategory;
   code: string;
-  badge: string;
   repoSlug: string;
   repoUrl: string;
   liveUrl: string;

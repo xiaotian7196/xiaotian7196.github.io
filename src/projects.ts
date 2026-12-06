@@ -29,8 +29,6 @@ type ProjectsPageTextKey =
   | "projectsFooter"
   | "openLive"
   | "openRepo"
-  | "specScope"
-  | "specData"
   | "specStack";
 
 const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
@@ -53,8 +51,6 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
     projectsFooter: "所有项目源码均托管在 GitHub，页面会随着新项目持续更新。",
     openLive: "在线访问",
     openRepo: "GitHub 仓库",
-    specScope: "功能范围",
-    specData: "数据来源",
     specStack: "技术栈",
   },
   en: {
@@ -77,8 +73,6 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
     projectsFooter: "All source code is hosted on GitHub and this page updates as new projects ship.",
     openLive: "Open Live App",
     openRepo: "GitHub Repo",
-    specScope: "Scope",
-    specData: "Data Sources",
     specStack: "Tech Stack",
   },
   ja: {
@@ -101,8 +95,6 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
     projectsFooter: "各プロジェクトのソースコードは GitHub で公開しており、随時更新しています。",
     openLive: "オンライン版を開く",
     openRepo: "GitHub リポジトリ",
-    specScope: "対応範囲",
-    specData: "データソース",
     specStack: "技術スタック",
   },
 };
@@ -189,14 +181,9 @@ function initializeProjectsPage(): void {
 
         return `<article class="project-card" data-accent="${escapeHtml(project.accent)}" style="--reveal-delay:${idx * 90}ms">
           <div class="project-plate">
-            <div class="project-plate-top">
-              <span>${escapeHtml(project.index)}</span>
-              <span>${escapeHtml(project.badge)}</span>
-            </div>
             <div class="project-plate-code" aria-hidden="true">${escapeHtml(project.code)}</div>
             <div class="project-plate-bottom">
               <span class="project-plate-domain">${escapeHtml(project.liveDisplay)}</span>
-              <span class="project-plate-sub">${escapeHtml(copy.sub)}</span>
             </div>
           </div>
           <div class="project-body">
@@ -206,14 +193,6 @@ function initializeProjectsPage(): void {
             </div>
             <p class="project-desc">${escapeHtml(copy.description)}</p>
             <div class="project-specs">
-              <div class="project-spec-row">
-                <span>${escapeHtml(t("specScope"))}</span>
-                <strong>${escapeHtml(copy.scope)}</strong>
-              </div>
-              <div class="project-spec-row">
-                <span>${escapeHtml(t("specData"))}</span>
-                <strong>${escapeHtml(copy.data)}</strong>
-              </div>
               <div class="project-spec-row">
                 <span>${escapeHtml(t("specStack"))}</span>
                 <strong>${escapeHtml(copy.stack)}</strong>
