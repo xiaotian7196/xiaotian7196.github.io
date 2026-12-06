@@ -5,7 +5,7 @@
 ## 页面
 
 - `index.html`：个人主页
-- `projects.html`：我的项目（Narita Taxi Guide、Haneda Taxi Guide、Modern Strips）
+- `projects.html`：我的项目（JPN Airport Taxi Guides、Modern Strips）
 - `anime.html`：看番记录单
 - `livery.html`：模拟飞行涂装站
 

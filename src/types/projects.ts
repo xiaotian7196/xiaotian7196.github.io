@@ -4,7 +4,7 @@ export type ProjectCategory = "taxi" | "atc";
 
 export type ProjectFilter = "all" | ProjectCategory;
 
-export type ProjectAccent = "narita" | "haneda" | "strips";
+export type ProjectAccent = "jpntaxi" | "strips";
 
 export interface ProjectLocalizedCopy {
   title: string;

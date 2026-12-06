@@ -37,7 +37,7 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
   zh: {
     documentTitle: "我的项目 | xiaotian7196",
     description:
-      "Xiaotian 的开源项目与模拟飞行 Web 工具：Narita Taxi Guide、Haneda Taxi Guide 与 Modern Strips",
+      "Xiaotian 的开源项目与模拟飞行 Web 工具：JPN Airport Taxi Guides 与 Modern Strips",
     projectsSkip: "跳到项目列表",
     projectsHome: "主页",
     projectsPageLink: "我的项目",
@@ -60,7 +60,7 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
   en: {
     documentTitle: "Projects | xiaotian7196",
     description:
-      "Xiaotian's open-source projects and flight simulation web tools: Narita Taxi Guide, Haneda Taxi Guide, and Modern Strips",
+      "Xiaotian's open-source projects and flight simulation web tools: JPN Airport Taxi Guides and Modern Strips",
     projectsSkip: "Skip to projects",
     projectsHome: "Home",
     projectsPageLink: "Projects",
@@ -84,7 +84,7 @@ const PAGE_TEXT: Record<Language, Record<ProjectsPageTextKey, string>> = {
   ja: {
     documentTitle: "プロジェクト | xiaotian7196",
     description:
-      "Xiaotianのオープンソースプロジェクト：Narita Taxi Guide、Haneda Taxi Guide、Modern Strips",
+      "Xiaotianのオープンソースプロジェクト：JPN Airport Taxi Guides、Modern Strips",
     projectsSkip: "プロジェクト一覧へ移動",
     projectsHome: "ホーム",
     projectsPageLink: "プロジェクト",

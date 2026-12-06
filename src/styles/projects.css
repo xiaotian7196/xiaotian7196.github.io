@@ -402,14 +402,9 @@
 }
 
 /* 配色预设 */
-.project-card[data-accent="narita"] {
+.project-card[data-accent="jpntaxi"] {
     --plate-a: var(--blue);
     --plate-b: var(--green);
-}
-
-.project-card[data-accent="haneda"] {
-    --plate-a: var(--pink);
-    --plate-b: var(--orange);
 }
 
 .project-card[data-accent="strips"] {
