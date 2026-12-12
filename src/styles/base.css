@@ -658,6 +658,28 @@ body .sakana-redock {
     z-index: 80;
 }
 
+body .sakana-redock .sakana-widget-img::after {
+    position: absolute;
+    top: var(--hat-top, -15%);
+    left: var(--hat-left, 21%);
+    width: var(--hat-width, 47%);
+    aspect-ratio: 120 / 96;
+    background: url("../assets/santa-hat.svg") center / contain no-repeat;
+    content: "";
+    pointer-events: none;
+    transform: scaleX(var(--hat-flip, 1)) rotate(var(--hat-rotate, 7.5deg));
+    transform-origin: 45% 80%;
+}
+
+/* scaleX(-1) mirrors the rotation sign, so +4deg tilts -4deg CCW to match Chisato's headband. */
+body .sakana-redock[data-character="chisato"] .sakana-widget-img::after {
+    --hat-left: 32.5%;
+    --hat-top: -7.5%;
+    --hat-width: 27%;
+    --hat-rotate: 4deg;
+    --hat-flip: -1;
+}
+
 .snow-canvas {
     position: fixed;
     inset: 0;

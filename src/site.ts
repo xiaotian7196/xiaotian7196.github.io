@@ -547,6 +547,17 @@ function mountSakanaWidget(): void {
     storageKey: "xiaotian-sakana-redock",
     labels: getSakanaLabels(SITE_TRANSLATIONS[language]),
   }).mount();
+
+  const syncCharacter = (): void => {
+    const dock = document.querySelector<HTMLElement>(".sakana-redock");
+    if (dock && sakanaDock) {
+      dock.dataset.character = sakanaDock.character;
+    }
+  };
+  syncCharacter();
+  document
+    .querySelector<HTMLElement>(".sakana-redock-switch")
+    ?.addEventListener("click", syncCharacter);
 }
 
 function initializeSakanaWidget(): void {
