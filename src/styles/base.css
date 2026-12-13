@@ -275,9 +275,11 @@ img {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
     align-items: center;
+    align-content: center;
     gap: 44px;
     max-width: var(--max-width);
-    min-height: min(92vh, 840px);
+    min-height: 100vh;
+    min-height: 100svh;
     margin: 0 auto;
     padding: 44px 28px 36px;
 }
@@ -981,7 +983,6 @@ a:focus-visible {
 @media (max-width: 960px) {
     .hero {
         grid-template-columns: minmax(0, 1fr);
-        min-height: auto;
         padding-top: 84px;
         gap: 28px;
     }
