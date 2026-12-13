@@ -43,7 +43,6 @@ export interface SakanaReDockConstructor {
 declare global {
   interface Window {
     SakanaReDock?: SakanaReDockConstructor;
-    __revealObserver?: IntersectionObserver;
   }
 
   interface WindowEventMap {

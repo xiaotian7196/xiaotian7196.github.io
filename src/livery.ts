@@ -1,13 +1,19 @@
 import "./styles/base.css";
 import "./styles/livery.css";
-import { escapeHtml, getCurrentLanguage, initializeSite, onLanguageChange } from "./site";
+import {
+  escapeHtml,
+  getCurrentLanguage,
+  initializeSite,
+  isSafeHttpUrl,
+  onLanguageChange,
+  updateDocumentMeta,
+} from "./site";
 import type { LiveryApiResponse, LiveryGameFilter, LiveryItem } from "./types/livery";
 import type { Language } from "./types/site";
 
 interface LiveryText {
   documentTitle: string;
   description: string;
-  all: string;
   loading: string;
   count: string;
   empty: string;
@@ -28,7 +34,6 @@ const LIVERY_TEXT: Record<Language, LiveryText> = {
   zh: {
     documentTitle: "模拟飞行涂装站 | xiaotian7196",
     description: "Xiaotian 的模拟飞行涂装站：浏览、搜索并下载 MSFS 与 X-Plane 涂装",
-    all: "全部",
     loading: "正在载入涂装…",
     count: "显示 {n} 套涂装",
     empty: "没有找到匹配的涂装。",
@@ -47,7 +52,6 @@ const LIVERY_TEXT: Record<Language, LiveryText> = {
   en: {
     documentTitle: "Flight Sim Liveries | xiaotian7196",
     description: "Xiaotian's flight simulator livery station for MSFS and X-Plane",
-    all: "All",
     loading: "Loading liveries…",
     count: "Showing {n} liveries",
     empty: "No liveries matched.",
@@ -66,7 +70,6 @@ const LIVERY_TEXT: Record<Language, LiveryText> = {
   ja: {
     documentTitle: "フライトシム塗装ステーション | xiaotian7196",
     description: "Xiaotianのフライトシミュレーター塗装ステーション：MSFS・X-Plane向け塗装一覧",
-    all: "すべて",
     loading: "塗装を読み込み中…",
     count: "{n}件の塗装",
     empty: "一致する塗装がありません。",
@@ -101,7 +104,7 @@ function initializeLiveryPage(): void {
   const reset = document.getElementById("livery-reset") as HTMLButtonElement | null;
   const modal = document.getElementById("livery-modal");
   const modalContent = document.getElementById("livery-modal-content");
-  const status = document.querySelector<HTMLElement>(".livery-api-status");
+  const modalClose = document.querySelector<HTMLButtonElement>(".livery-modal-close");
 
   if (!grid || !result || !pagination || !search || !form || !reset || !modal || !modalContent) {
     return;
@@ -113,26 +116,16 @@ function initializeLiveryPage(): void {
   let data: LiveryApiResponse = { items: [], total: 0, total_pages: 0 };
   let apiUnavailable = false;
   let apiRateLimited = false;
+  let activeRequest: AbortController | null = null;
+  let lastTrigger: HTMLElement | null = null;
 
   const lang = (): LiveryText => LIVERY_TEXT[getCurrentLanguage()];
   const labelGame = (value: string | undefined): string => String(value || "—").toUpperCase();
 
-  const updateDocumentMeta = (): void => {
+  const syncPageMeta = (): void => {
     const dict = lang();
-    document.title = dict.documentTitle;
-    const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    descriptionMeta?.setAttribute("content", dict.description);
-  };
-
-  const setStatus = (offline: boolean): void => {
-    if (!status) {
-      return;
-    }
-    status.classList.toggle("is-offline", offline);
-    const node = status.querySelector("span");
-    if (node) {
-      node.textContent = offline ? "API OFFLINE" : "API LIVE";
-    }
+    updateDocumentMeta(dict.documentTitle, dict.description);
+    modalClose?.setAttribute("aria-label", dict.close);
   };
 
   const queryUrl = (): string => {
@@ -147,23 +140,24 @@ function initializeLiveryPage(): void {
   };
 
   const card = (item: LiveryItem): string => {
-    const image = item.image_url
+    const image = isSafeHttpUrl(item.image_url)
       ? `<img alt="" loading="lazy" src="${escapeHtml(item.image_url)}">`
       : "✈";
     return `<article class="livery-card"><div class="livery-card-image">${image}</div><div class="livery-card-body"><div class="livery-card-game"><span>${escapeHtml(labelGame(item.game))}</span><span>#${escapeHtml(item.id)}</span></div><h3>${escapeHtml(item.name || "Untitled livery")}</h3><p class="livery-card-aircraft">${escapeHtml(item.aircraft || "Aircraft not specified")}</p><div class="livery-card-footer"><button class="livery-card-action" data-livery-id="${escapeHtml(item.id)}" type="button">${escapeHtml(lang().detail)} ↗</button><span class="livery-card-version">${escapeHtml(item.version || "—")}</span></div></div></article>`;
   };
 
-  const openDetail = (item: LiveryItem | undefined): void => {
+  const openDetail = (item: LiveryItem | undefined, trigger: HTMLElement | null): void => {
     if (!item) {
       return;
     }
+    lastTrigger = trigger;
     const links = (
       [
         [item.download_url_cn, lang().cn],
         [item.download_url_global, lang().global],
       ] as const
     )
-      .filter((entry): entry is readonly [string, string] => Boolean(entry[0]))
+      .filter((entry): entry is readonly [string, string] => isSafeHttpUrl(entry[0]))
       .map(
         ([url, name]) =>
           `<a class="button button-secondary" href="${escapeHtml(url)}" rel="noopener noreferrer" target="_blank">${escapeHtml(name)} ↗</a>`,
@@ -173,11 +167,17 @@ function initializeLiveryPage(): void {
     modalContent.innerHTML = `<div class="livery-detail"><p class="eyebrow">${escapeHtml(lang().detail)} / ${escapeHtml(labelGame(item.game))}</p><h2>${escapeHtml(item.name)}</h2><p>${escapeHtml(item.description || "")}</p><div class="livery-detail-meta"><div><span>${escapeHtml(lang().aircraft)}</span><strong>${escapeHtml(item.aircraft || "—")}</strong></div><div><span>${escapeHtml(lang().game)}</span><strong>${escapeHtml(labelGame(item.game))}</strong></div><div><span>${escapeHtml(lang().version)}</span><strong>${escapeHtml(item.version || "—")}</strong></div><div><span>ID</span><strong>${escapeHtml(item.id)}</strong></div></div><p>${escapeHtml(lang().download)}</p><div class="livery-downloads">${links || `<span class="livery-card-version">${escapeHtml(lang().noDownload)}</span>`}</div></div>`;
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    modalClose?.focus();
   };
 
   const closeDetail = (): void => {
+    if (modal.getAttribute("aria-hidden") === "true") {
+      return;
+    }
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    lastTrigger?.focus();
+    lastTrigger = null;
   };
 
   const renderPagination = (): void => {
@@ -201,9 +201,8 @@ function initializeLiveryPage(): void {
   };
 
   const render = (): void => {
-    updateDocumentMeta();
+    syncPageMeta();
     const items = Array.isArray(data.items) ? data.items : [];
-    setStatus(apiUnavailable);
     result.textContent = apiRateLimited
       ? lang().rateLimit
       : apiUnavailable
@@ -211,12 +210,19 @@ function initializeLiveryPage(): void {
         : lang().count.replace("{n}", String(data.total ?? items.length));
     reset.hidden = !game && !keyword;
 
+    const countsByGame = new Map<string, number>();
+    for (const item of items) {
+      if (item.game) {
+        countsByGame.set(item.game, (countsByGame.get(item.game) ?? 0) + 1);
+      }
+    }
+
     document.querySelectorAll<HTMLElement>("[data-count]").forEach((node) => {
       const countKey = node.dataset.count;
       node.textContent =
         countKey === "all"
           ? String(data.total ?? items.length)
-          : String(items.filter((item) => item.game === countKey).length || "—");
+          : String((countKey ? countsByGame.get(countKey) : 0) || "—");
     });
 
     if (apiRateLimited) {
@@ -230,21 +236,16 @@ function initializeLiveryPage(): void {
     }
 
     renderPagination();
-    grid.querySelectorAll<HTMLImageElement>(".livery-card-image img").forEach((image) => {
-      image.addEventListener("error", () => image.classList.add("is-broken"));
-    });
-    grid.querySelectorAll<HTMLElement>("[data-livery-id]").forEach((node) => {
-      node.addEventListener("click", () => {
-        const match = items.find((item) => String(item.id) === node.dataset.liveryId);
-        openDetail(match);
-      });
-    });
   };
 
   const load = async (): Promise<void> => {
+    activeRequest?.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
+
     grid.innerHTML = `<p class="livery-loading">${escapeHtml(lang().loading)}</p>`;
     try {
-      const response = await fetch(queryUrl(), { cache: "no-store" });
+      const response = await fetch(queryUrl(), { cache: "no-store", signal: controller.signal });
       if (response.status === 429) {
         apiRateLimited = true;
         throw new Error("rate-limit");
@@ -255,16 +256,40 @@ function initializeLiveryPage(): void {
       data = (await response.json()) as LiveryApiResponse;
       apiUnavailable = false;
       apiRateLimited = false;
-      setStatus(false);
     } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return;
+      }
       data = { items: [], total: 0, total_pages: 0 };
       if (!(error instanceof Error) || error.message !== "rate-limit") {
         apiUnavailable = true;
       }
-      setStatus(true);
     }
-    render();
+    if (activeRequest === controller) {
+      render();
+    }
   };
+
+  grid.addEventListener("click", (event) => {
+    const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-livery-id]");
+    if (!trigger) {
+      return;
+    }
+    const items = Array.isArray(data.items) ? data.items : [];
+    const match = items.find((item) => String(item.id) === trigger.dataset.liveryId);
+    openDetail(match, trigger);
+  });
+
+  // Error events do not bubble, so capture lets one listener handle broken card previews.
+  grid.addEventListener(
+    "error",
+    (event) => {
+      if (event.target instanceof HTMLImageElement) {
+        event.target.classList.add("is-broken");
+      }
+    },
+    true,
+  );
 
   const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".livery-chip"));
   chips.forEach((button) => {
@@ -310,7 +335,7 @@ function initializeLiveryPage(): void {
   });
 
   onLanguageChange(render);
-  updateDocumentMeta();
+  syncPageMeta();
   void load();
 }
 

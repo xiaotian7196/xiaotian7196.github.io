@@ -7,21 +7,13 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     documentTitle: "欢迎来到我的主页! | xiaotian7196",
     description: "Xiaotian 的个人主页",
     skip: "跳到主要内容",
-    navAbout: "关于",
-    navRecent: "近况",
-    navMusic: "音乐",
-    navContact: "联系",
-    pagesTitle: "站内页面",
-    animePage: "看番记录单",
     themeToLight: "切换到白天模式",
     themeToDark: "切换到黑夜模式",
-    heroEyebrow: "个人主页 / 2026",
     heroTitle: "欢迎！",
     herociallo: "Ciallo～(∠・ω< )⌒★",
     heroSummary: "我是 Xiaotian，没有什么项目所以只写了个个人主页，但是，非常感谢你的来访！",
     localTime: "现在你的时间",
     viewProfile: "往下滑",
-    aboutLabel: "简要介绍",
     aboutTitle: "关于我",
     aboutLead: "目前在学习人工智能相关内容，也在长期关注数码硬件与音频设备",
     focusKey: "学习方向",
@@ -35,17 +27,14 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     projectsSite: "我的项目",
     projectsPageLink: "我的项目",
     animePageLink: "看番记录",
-    recentLabel: "照片记录",
     recentTitle: "近期",
     recentIntro: "一些没有特别整理过的画面",
     BigPhoto: "日落",
     SmallPhoto1: "呼和浩特/大召",
     SmallPhoto2: "秋",
-    musicLabel: "正在听",
     musicTitle: "歌单",
     musicText: "我喜欢的歌单！，可以在右侧窗口内浏览曲目",
     openPlaylist: "在网易云音乐打开",
-    contactLabel: "站外链接",
     contactTitle: "可以在这些地方找到我",
     liverySite: "我的模拟飞行涂装库",
     footerText: "无论如何，请不要后悔与我相遇",
@@ -75,22 +64,14 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     documentTitle: "Welcome to my homepage! | xiaotian7196",
     description: "The personal site of Xiaotian",
     skip: "Skip to main content",
-    navAbout: "About",
-    navRecent: "Recent",
-    navMusic: "Music",
-    navContact: "Contact",
-    pagesTitle: "On this site",
-    animePage: "Watchlist",
     themeToLight: "Switch to light mode",
     themeToDark: "Switch to dark mode",
-    heroEyebrow: "Personal site / 2026",
     heroTitle: "Welcome!",
     herociallo: "Ciallo～(∠・ω< )⌒★",
     heroSummary:
       "I'm Xiaotian, and this site contains a few notes on my interests, recent photos, and useful links",
     localTime: "Your local time",
     viewProfile: "View profile",
-    aboutLabel: "Brief profile",
     aboutTitle: "About me",
     aboutLead:
       "I am currently studying topics related to artificial intelligence, with a long-standing interest in digital hardware and audio equipment",
@@ -105,18 +86,15 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     projectsSite: "My projects",
     projectsPageLink: "Projects",
     animePageLink: "Watchlist",
-    recentLabel: "Photo notes",
     recentTitle: "Recent",
     recentIntro: "A few scenes, kept without much arrangement",
     BigPhoto: "Sunset",
     SmallPhoto1: "Hohhot / Daizhao",
     SmallPhoto2: "autumn",
-    musicLabel: "Listening",
     musicTitle: "Playlist",
     musicText:
       "A NetEase Cloud Music playlist I use regularly, with tracks available in the window",
     openPlaylist: "Open in NetEase Cloud Music",
-    contactLabel: "External links",
     contactTitle: "You can find me here",
     liverySite: "My Flight simulator liveries",
     footerText: "どうか、私と出会ったことを後悔しないでください。",
@@ -146,22 +124,14 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     documentTitle: "私のホームページへようこそ! | xiaotian7196",
     description: "Xiaotianの個人サイト",
     skip: "メインコンテンツへ移動",
-    navAbout: "プロフィール",
-    navRecent: "最近",
-    navMusic: "音楽",
-    navContact: "連絡先",
-    pagesTitle: "サイト内",
-    animePage: "視聴記録",
     themeToLight: "ライトモードに切り替える",
     themeToDark: "ダークモードに切り替える",
-    heroEyebrow: "個人サイト / 2026",
     heroTitle: "ようこそ!",
     herociallo: "Ciallo～(∠・ω< )⌒★",
     heroSummary:
       "Xiaotianの個人サイト、特にプロジェクトはないので、個人的なホームページを作成しただけですが、訪問してくださって本当にありがとうございます！",
     localTime: "現在のローカル時刻",
     viewProfile: "下にスクロールしてください",
-    aboutLabel: "簡単な紹介",
     aboutTitle: "プロフィール",
     aboutLead:
       "現在は人工知能に関する内容を学んでおり、デジタル機器やオーディオにも以前から関心があります",
@@ -176,17 +146,14 @@ const SITE_TRANSLATIONS: Record<Language, SiteDictionary> = {
     projectsSite: "プロジェクト一覧",
     projectsPageLink: "プロジェクト",
     animePageLink: "視聴記録",
-    recentLabel: "写真記録",
     recentTitle: "最近",
     recentIntro: "特に整理せずに残している写真です",
     BigPhoto: "夕日",
     SmallPhoto1: "フフホト / 大召",
     SmallPhoto2: "秋",
-    musicLabel: "再生中",
     musicTitle: "プレイリスト",
     musicText: "私の好きなプレイリスト！右側のウィンドウ内で曲を閲覧できます。",
     openPlaylist: "NetEase Cloud Musicで開く",
-    contactLabel: "外部リンク",
     contactTitle: "こちらから見つけられます",
     liverySite: "私のフライトシミュレーター塗装ライブラリ",
     footerText: "どうか、私と出会ったことを後悔しないでください。",
@@ -218,6 +185,31 @@ export interface InitializeSiteOptions {
   skipDocumentMeta?: boolean;
 }
 
+const TIME_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+};
+const CHINESE_ZONE_NUMBERS = [
+  "零",
+  "一",
+  "二",
+  "三",
+  "四",
+  "五",
+  "六",
+  "七",
+  "八",
+  "九",
+  "十",
+  "十一",
+  "十二",
+];
+const localTimeFormatters: Partial<Record<Language, Intl.DateTimeFormat>> = {};
+let utcTimeFormatter: Intl.DateTimeFormat | null = null;
+let siteRevealObserver: IntersectionObserver | null = null;
+
 let initialized = false;
 let sakanaDock: SakanaReDockInstance | null = null;
 let skipDocMeta = false;
@@ -248,6 +240,60 @@ export function escapeHtml(value: unknown): string {
         return char;
     }
   });
+}
+
+export function isSafeHttpUrl(url: string | undefined): url is string {
+  return Boolean(url && /^https?:\/\//i.test(url.trim()));
+}
+
+export function updateDocumentMeta(title: string, description: string): void {
+  document.title = title;
+  document
+    .querySelector<HTMLMetaElement>('meta[name="description"]')
+    ?.setAttribute("content", description);
+}
+
+export function applyTextTranslations(dictionary: Readonly<Record<string, string>>): void {
+  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (key && key in dictionary) {
+      element.textContent = dictionary[key];
+    }
+  });
+}
+
+export function createRevealObserver(
+  rootMargin: string,
+  threshold: number,
+): IntersectionObserver | null {
+  if (!("IntersectionObserver" in window)) {
+    return null;
+  }
+  return new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin, threshold },
+  );
+}
+
+export function observeRevealElements(
+  elements: Iterable<HTMLElement>,
+  observer: IntersectionObserver | null,
+): void {
+  for (const element of elements) {
+    if (observer) {
+      observer.observe(element);
+    } else {
+      element.classList.add("is-visible");
+    }
+  }
 }
 
 export function onLanguageChange(handler: (language: Language) => void): void {
@@ -318,6 +364,16 @@ function applyTheme(theme: Theme): void {
   storeValue("xiaotian-theme", safeTheme);
 }
 
+function getLocalTimeFormatter(language: Language): Intl.DateTimeFormat {
+  let formatter = localTimeFormatters[language];
+  if (!formatter) {
+    const locale = language === "zh" ? "zh-CN" : language === "ja" ? "ja-JP" : "en-GB";
+    formatter = new Intl.DateTimeFormat(locale, TIME_FORMAT_OPTIONS);
+    localTimeFormatters[language] = formatter;
+  }
+  return formatter;
+}
+
 function updateClock(): void {
   const timeNode = document.getElementById("local-time");
   const utcTimeNode = document.getElementById("utc-time");
@@ -327,55 +383,33 @@ function updateClock(): void {
   }
 
   const language = getCurrentLanguage();
-  const locale = language === "zh" ? "zh-CN" : language === "ja" ? "ja-JP" : "en-GB";
   const now = new Date();
   const offset = -now.getTimezoneOffset();
   const sign = offset >= 0 ? "+" : "-";
-  const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0");
-  const minutes = String(Math.abs(offset) % 60).padStart(2, "0");
+  const absOffset = Math.abs(offset);
+  const zoneHours = Math.floor(absOffset / 60);
+  const zoneMinutes = absOffset % 60;
+  const hours = String(zoneHours).padStart(2, "0");
+  const minutes = String(zoneMinutes).padStart(2, "0");
 
-  const timeOptions: Intl.DateTimeFormatOptions = {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  };
-
-  timeNode.textContent = new Intl.DateTimeFormat(locale, timeOptions).format(now);
-  utcTimeNode.textContent = new Intl.DateTimeFormat("en-GB", {
-    ...timeOptions,
+  utcTimeFormatter ??= new Intl.DateTimeFormat("en-GB", {
+    ...TIME_FORMAT_OPTIONS,
     timeZone: "UTC",
-  }).format(now);
+  });
+  timeNode.textContent = getLocalTimeFormatter(language).format(now);
+  utcTimeNode.textContent = utcTimeFormatter.format(now);
 
-  if (language === "zh" || language === "ja") {
-    const direction = offset >= 0 ? (language === "zh" ? "东" : "東") : "西";
-    const zoneHours = Number(hours);
-    const zoneMinutes = Number(minutes);
-    if (language === "zh") {
-      const chineseNumbers = [
-        "零",
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-        "十",
-        "十一",
-        "十二",
-      ];
-      const zoneNumber = chineseNumbers[zoneHours] ?? String(zoneHours);
-      timezoneNode.textContent = zoneMinutes
-        ? `${direction}${zoneNumber}点${zoneMinutes}分区`
-        : `${direction}${zoneNumber}区`;
-    } else {
-      timezoneNode.textContent = zoneMinutes
-        ? `${direction}${zoneHours}時${String(zoneMinutes).padStart(2, "0")}分`
-        : `${direction}${zoneHours}時`;
-    }
+  if (language === "zh") {
+    const direction = offset >= 0 ? "东" : "西";
+    const zoneNumber = CHINESE_ZONE_NUMBERS[zoneHours] ?? String(zoneHours);
+    timezoneNode.textContent = zoneMinutes
+      ? `${direction}${zoneNumber}点${zoneMinutes}分区`
+      : `${direction}${zoneNumber}区`;
+  } else if (language === "ja") {
+    const direction = offset >= 0 ? "東" : "西";
+    timezoneNode.textContent = zoneMinutes
+      ? `${direction}${zoneHours}時${minutes}分`
+      : `${direction}${zoneHours}時`;
   } else {
     timezoneNode.textContent = `UTC${sign}${hours}:${minutes}`;
   }
@@ -385,31 +419,16 @@ function applyLanguage(language: string | undefined, persist = false): void {
   const safeLanguage: Language = isLanguage(language) ? language : "zh";
   const dictionary = SITE_TRANSLATIONS[safeLanguage];
   const root = document.documentElement;
-  const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   const languageButtons = document.querySelectorAll<HTMLButtonElement>("[data-lang]");
 
   root.dataset.language = safeLanguage;
   root.lang = safeLanguage === "zh" ? "zh-CN" : safeLanguage === "ja" ? "ja-JP" : "en";
 
   if (!skipDocMeta) {
-    document.title = dictionary.documentTitle;
-    descriptionMeta?.setAttribute("content", dictionary.description);
+    updateDocumentMeta(dictionary.documentTitle, dictionary.description);
   }
 
-  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
-    const key = element.dataset.i18n;
-    if (key && dictionary[key]) {
-      element.textContent = dictionary[key];
-    }
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-i18n-label]").forEach((element) => {
-    const key = element.dataset.i18nLabel;
-    if (key && dictionary[key]) {
-      element.setAttribute("aria-label", dictionary[key]);
-      element.setAttribute("title", dictionary[key]);
-    }
-  });
+  applyTextTranslations(dictionary);
 
   document.querySelectorAll<HTMLElement>("[data-i18n-placeholder]").forEach((element) => {
     const key = element.dataset.i18nPlaceholder;
@@ -442,7 +461,6 @@ export function initializeScrollAnimations(): void {
     [".player-window", "reveal-from-right"],
     [".contact-panel", ""],
     [".footer-main", ""],
-    [".footer-legal", ""],
   ];
 
   revealGroups.forEach(([selector, direction]) => {
@@ -474,34 +492,8 @@ export function initializeScrollAnimations(): void {
   });
 
   const elements = document.querySelectorAll<HTMLElement>(".scroll-reveal");
-  if (!("IntersectionObserver" in window)) {
-    elements.forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-
-  if (window.__revealObserver) {
-    elements.forEach((element) => window.__revealObserver?.observe(element));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      rootMargin: "0px 0px -10%",
-      threshold: 0.08,
-    },
-  );
-
-  window.__revealObserver = observer;
-  elements.forEach((element) => observer.observe(element));
+  siteRevealObserver ??= createRevealObserver("0px 0px -10%", 0.08);
+  observeRevealElements(elements, siteRevealObserver);
 }
 
 function getSakanaLabels(dictionary: SiteDictionary): SakanaReDockLabels {
@@ -579,7 +571,9 @@ function initializeFloatingControlsContext(): void {
     return;
   }
 
+  let rafId = 0;
   const updateControlsStyle = (): void => {
+    rafId = 0;
     const controlsRect = controls.getBoundingClientRect();
     const imageRect = heroImage.getBoundingClientRect();
     const centerX = controlsRect.left + controlsRect.width / 2;
@@ -593,9 +587,15 @@ function initializeFloatingControlsContext(): void {
     controls.classList.toggle("is-over-image", isOverImage);
   };
 
+  const scheduleUpdate = (): void => {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(updateControlsStyle);
+    }
+  };
+
   updateControlsStyle();
-  window.addEventListener("scroll", updateControlsStyle, { passive: true });
-  window.addEventListener("resize", updateControlsStyle);
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
 }
 
 function resolvePreferredTheme(): Theme {
@@ -652,11 +652,22 @@ export function initializeSite(options: InitializeSiteOptions = {}): void {
 
   applyTheme(resolvePreferredTheme());
   applyLanguage(resolvePreferredLanguage());
-  updateClock();
   initializeScrollAnimations();
   initializeSakanaWidget();
   initializeFloatingControlsContext();
-  window.setInterval(updateClock, 1000);
+
+  if (document.getElementById("local-time")) {
+    window.setInterval(() => {
+      if (!document.hidden) {
+        updateClock();
+      }
+    }, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        updateClock();
+      }
+    });
+  }
 
   const currentYearNode = document.getElementById("current-year");
   if (currentYearNode) {

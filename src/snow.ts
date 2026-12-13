@@ -159,28 +159,28 @@ export function initializeSnow(): void {
 
     ctx.clearRect(0, 0, width, height);
     // Use cool ice-blue flakes in light mode so snow stays legible on #f7f7f7 / #fff.
-    const rgb =
-      document.documentElement.dataset.theme === "light" ? "105, 145, 195" : "255, 255, 255";
+    const color = document.documentElement.dataset.theme === "light" ? "#6991c3" : "#ffffff";
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
     ctx.lineCap = "round";
 
     for (const flake of flakes) {
       stepFlake(flake, width, height, dt);
-      const color = `rgba(${rgb}, ${flake.opacity.toFixed(2)})`;
+      ctx.globalAlpha = flake.opacity;
       if (flake.crystal) {
         ctx.save();
         ctx.translate(flake.x, flake.y);
         ctx.rotate(flake.rotation);
-        ctx.strokeStyle = color;
         ctx.lineWidth = Math.max(0.9, flake.radius * 0.18);
         drawCrystal(ctx, flake.radius);
         ctx.restore();
       } else {
-        ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
         ctx.fill();
       }
     }
+    ctx.globalAlpha = 1;
 
     rafId = window.requestAnimationFrame(drawFrame);
   };

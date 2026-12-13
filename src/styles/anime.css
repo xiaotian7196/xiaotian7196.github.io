@@ -25,13 +25,6 @@
     text-transform: uppercase;
 }
 
-.brand-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--pink);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--pink) 18%, transparent);
-}
-
 .anime-nav {
     display: flex;
     flex-wrap: wrap;
@@ -59,138 +52,6 @@
 .anime-nav a[aria-current="page"] {
     border-color: var(--text);
     color: var(--text);
-}
-
-/* ---------- 页头 ---------- */
-
-.anime-hero {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
-    align-items: center;
-    gap: 60px;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 42px 24px 96px;
-    border-bottom: 1px solid var(--line);
-}
-
-.anime-hero-copy > * {
-    animation: hero-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.anime-hero-copy > :nth-child(2) {
-    animation-delay: 70ms;
-}
-
-.anime-hero-copy > :nth-child(3) {
-    animation-delay: 140ms;
-}
-
-.anime-hero-copy > :nth-child(4) {
-    animation-delay: 210ms;
-}
-
-.anime-hero-copy > :nth-child(5) {
-    animation-delay: 280ms;
-}
-
-.anime-hero h1 {
-    margin: 0;
-    font-size: clamp(58px, 7.4vw, 118px);
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 0.86;
-}
-
-.anime-hero-lead {
-    max-width: 620px;
-    margin: 30px 0 36px;
-    font-size: clamp(17px, 1.5vw, 22px);
-    font-weight: 500;
-}
-
-.anime-stat-row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 620px;
-    border-top: 1px solid var(--line);
-}
-
-.anime-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 18px 14px 18px 0;
-    border-right: 1px solid var(--line);
-}
-
-.anime-stat:last-child {
-    border-right: 0;
-}
-
-.anime-stat-value {
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-}
-
-.anime-stat-label {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.anime-hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 26px;
-    margin-top: 40px;
-}
-
-.anime-hero-art {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    height: 380px;
-    padding: 26px;
-    border: 1px solid var(--line);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--pink) 22%, transparent), transparent 62%),
-    var(--surface);
-    box-shadow: var(--shadow);
-    animation: hero-image-enter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.anime-hero-plate {
-    position: absolute;
-    top: 18px;
-    left: 22px;
-    color: var(--muted);
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 12px;
-    letter-spacing: 0.2em;
-}
-
-.anime-hero-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    width: 100%;
-    height: 100%;
-}
-
-.anime-hero-bars i {
-    flex: 1;
-    height: var(--h, 50%);
-    background: linear-gradient(180deg, var(--pink), var(--blue));
-    opacity: 0.85;
-}
-
-.anime-hero-bars i:nth-child(even) {
-    background: linear-gradient(180deg, var(--orange), var(--green));
 }
 
 /* ---------- 工具栏 ---------- */
@@ -248,47 +109,6 @@
 
 .anime-chip.is-active b {
     color: color-mix(in srgb, var(--bg) 65%, transparent);
-}
-
-.anime-search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 260px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-}
-
-.anime-search:focus-within {
-    border-color: var(--text);
-}
-
-.anime-search svg {
-    flex: none;
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: var(--muted);
-    stroke-linecap: round;
-    stroke-width: 1.8;
-}
-
-.anime-search input {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 14px;
-}
-
-.anime-search input:focus {
-    outline: none;
-}
-
-.anime-search input::placeholder {
-    color: var(--muted);
 }
 
 .anime-result-line {
@@ -437,16 +257,6 @@
     transform: translate(-3px, -3px);
 }
 
-@media (max-width: 1050px) {
-    .anime-hero {
-        gap: 40px;
-    }
-
-    .anime-hero-art {
-        height: 320px;
-    }
-}
-
 @media (max-width: 780px) {
     .anime-topbar {
         padding: 68px 20px 18px;
@@ -457,37 +267,9 @@
         padding-right: 0;
     }
 
-    .anime-hero {
-        grid-template-columns: 1fr;
-        gap: 44px;
-        padding: 18px 20px 72px;
-    }
-
-    .anime-hero-art {
-        height: 220px;
-        padding: 20px;
-    }
-
-    .anime-stat-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .anime-stat {
-        border-bottom: 1px solid var(--line);
-    }
-
-    .anime-stat:nth-child(2n) {
-        border-right: 0;
-        padding-left: 14px;
-    }
-
     .anime-toolbar {
         flex-direction: column;
         align-items: stretch;
-    }
-
-    .anime-search {
-        min-width: 0;
     }
 
     .anime-chip {

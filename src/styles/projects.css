@@ -21,13 +21,6 @@
     text-transform: uppercase;
 }
 
-.brand-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--blue);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 18%, transparent);
-}
-
 .projects-nav {
     display: flex;
     flex-wrap: wrap;

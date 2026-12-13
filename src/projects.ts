@@ -2,11 +2,15 @@ import "./styles/base.css";
 import "./styles/projects.css";
 import { PROJECTS } from "./data/projects";
 import {
+  applyTextTranslations,
+  createRevealObserver,
   escapeHtml,
   getCurrentLanguage,
   initializeScrollAnimations,
   initializeSite,
+  observeRevealElements,
   onLanguageChange,
+  updateDocumentMeta,
 } from "./site";
 import type { ProjectFilter } from "./types/projects";
 import type { Language } from "./types/site";
@@ -117,30 +121,15 @@ function initializeProjectsPage(): void {
 
   let activeFilter: ProjectFilter = "all";
 
-  const revealObserver =
-    "IntersectionObserver" in window
-      ? new IntersectionObserver(
-          (entries, observer) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) {
-                return;
-              }
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            });
-          },
-          { rootMargin: "0px 0px -6%", threshold: 0.06 },
-        )
-      : null;
+  const revealObserver = createRevealObserver("0px 0px -6%", 0.06);
 
   const t = (key: ProjectsPageTextKey): string => PAGE_TEXT[getCurrentLanguage()][key];
 
   const updateCounts = (): void => {
-    const counts: Record<ProjectFilter, number> = {
-      all: PROJECTS.length,
-      taxi: PROJECTS.filter((item) => item.category === "taxi").length,
-      atc: PROJECTS.filter((item) => item.category === "atc").length,
-    };
+    const counts: Record<ProjectFilter, number> = { all: PROJECTS.length, taxi: 0, atc: 0 };
+    for (const item of PROJECTS) {
+      counts[item.category] += 1;
+    }
 
     document.querySelectorAll<HTMLElement>("[data-count]").forEach((node) => {
       const key = node.dataset.count;
@@ -214,28 +203,13 @@ function initializeProjectsPage(): void {
       })
       .join("");
 
-    cardsContainer.querySelectorAll<HTMLElement>(".project-card").forEach((card) => {
-      if (!revealObserver) {
-        card.classList.add("is-visible");
-        return;
-      }
-      revealObserver.observe(card);
-    });
+    observeRevealElements(cardsContainer.querySelectorAll<HTMLElement>(".project-card"), revealObserver);
   };
 
   const applyProjectsLanguage = (): void => {
     const dict = PAGE_TEXT[getCurrentLanguage()];
-    document.title = dict.documentTitle;
-    const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    descriptionMeta?.setAttribute("content", dict.description);
-
-    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
-      const key = element.dataset.i18n as ProjectsPageTextKey | undefined;
-      if (key && key in dict) {
-        element.textContent = dict[key];
-      }
-    });
-
+    updateDocumentMeta(dict.documentTitle, dict.description);
+    applyTextTranslations(dict);
     renderCards();
   };
 

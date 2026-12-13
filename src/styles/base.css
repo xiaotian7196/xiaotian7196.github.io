@@ -619,20 +619,6 @@ img {
     border-color: currentColor;
 }
 
-.footer-legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.footer-legal a:hover {
-    color: var(--text);
-}
-
 .sakana-notice {
     max-width: 900px;
     margin: 18px 0 0;
