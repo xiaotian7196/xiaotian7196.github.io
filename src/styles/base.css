@@ -1,41 +1,81 @@
+/* ==========================================================================
+   Flyme AIOS 2 (Alive Design) — Base Stylesheet for xiaotian7196.github.io
+   Calibrated from Flyme 12.7 system palette (Dark #232323/#2D2D2D, Light #F5F5F5/#FFFFFF)
+   ========================================================================== */
+
 :root {
     color-scheme: dark;
-    --bg: #050505;
-    --surface: #151515;
-    --surface-raised: #202020;
-    --text: #f5f5f5;
-    --muted: #a7a7a7;
-    --line: #3a3a3a;
-    --inverse: #050505;
-    --inverse-text: #fff;
-    --pink: #ff2d8d;
-    --blue: #087cfa;
-    --orange: #ff8a00;
-    --green: #21d789;
-    --shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
-    --max-width: 1320px;
+    --bg: #232323;
+    --surface: #2D2D2D;
+    --surface-hover: #353538;
+    --surface-raised: #333336;
+    --surface-inset: #19191C;
+    --text: #EAEAEF;
+    --muted: #8A8A90;
+    --line: rgba(255, 255, 255, 0.07);
+    --inverse: #232323;
+    --inverse-text: #FFFFFF;
+
+    /* Flyme AIOS 2 Signature Accents */
+    --blue: #1564ED;
+    --blue-hover: #2573FA;
+    --blue-soft: rgba(38, 112, 255, 0.2);
+    --blue-text: #6BA3FF;
+    --alive-blue: #72B8E6;
+    --green: #6DCB7F;
+    --orange: #F6C461;
+    --amber: #DCA50C;
+    --pink: #F47EA8;
+    --indigo: #697FFF;
+    --crimson: #BA1A1A;
+    --aicy-grad: linear-gradient(135deg, #697FFF 0%, #58B3FF 52%, #A67BFF 100%);
+
+    /* Alive Elevation & Geometry */
+    --radius-card: 22px;
+    --radius-lg: 28px;
+    --radius-input: 14px;
+    --radius-pill: 999px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.34);
+    --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.42);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+    --max-width: 1160px;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
-    --bg: #f7f7f7;
-    --surface: #fff;
-    --surface-raised: #ededed;
-    --text: #111;
-    --muted: #606060;
-    --line: #c9c9c9;
-    --inverse: #050505;
-    --inverse-text: #fff;
-    --shadow: 8px 8px 0 rgba(0, 0, 0, 0.14);
+    --bg: #F5F5F5;
+    --surface: #FFFFFF;
+    --surface-hover: #FAFAFC;
+    --surface-raised: #EFEFF2;
+    --surface-inset: #EBEBEC;
+    --text: #141416;
+    --muted: #86868B;
+    --line: rgba(0, 0, 0, 0.06);
+    --inverse: #141416;
+    --inverse-text: #FFFFFF;
+
+    --blue: #1564ED;
+    --blue-hover: #0F56D4;
+    --blue-soft: #E1ECFE;
+    --blue-text: #2670FF;
+
+    --shadow: 0 2px 14px rgba(0, 0, 0, 0.035);
+    --shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --shadow-float: 0 18px 46px rgba(15, 23, 42, 0.12);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 24px;
+    scroll-padding-top: 28px;
+    overflow-x: clip;
 }
 
 body {
@@ -43,10 +83,13 @@ body {
     overflow-x: hidden;
     background: var(--bg);
     color: var(--text);
-    font-family: Inter, "Helvetica Neue", Arial, "Noto Sans SC", "Noto Sans JP", sans-serif;
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Noto Sans JP",
+        "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 16px;
-    line-height: 1.55;
-    transition: background-color 180ms ease, color 180ms ease;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 240ms var(--ease), color 240ms var(--ease);
 }
 
 a {
@@ -73,15 +116,21 @@ img {
     top: -80px;
     left: 16px;
     z-index: 1000;
-    padding: 12px 16px;
-    background: var(--text);
-    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: var(--blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 550;
 }
 
 .skip-link:focus {
-    top: 12px;
+    top: 14px;
 }
 
+/* ==========================================================================
+   Floating Controls — Flyme Alive Frosted Glass Pill
+   ========================================================================== */
 .floating-controls {
     position: fixed;
     top: 20px;
@@ -89,90 +138,121 @@ img {
     z-index: 100;
     display: flex;
     align-items: center;
-    gap: 0;
+    gap: 4px;
     padding: 5px;
-    border: 1px solid color-mix(in srgb, var(--text) 42%, transparent);
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(16px);
-    transition: background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    color 180ms ease;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    box-shadow: var(--shadow-hover);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    transition: background-color 220ms var(--ease),
+        border-color 220ms var(--ease),
+        box-shadow 220ms var(--ease),
+        color 220ms var(--ease);
 }
 
 .floating-controls.is-over-image {
-    border-color: rgba(255, 255, 255, 0.25);
-    background: rgba(10, 10, 10, 0.1);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(215, 224, 236, 0.24);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
     color: #fff;
-    backdrop-filter: blur(9px) saturate(0.72);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
 
 .floating-controls.is-over-image .language-switcher button {
-    border-color: rgba(255, 255, 255, 0.2);
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.86);
 }
 
 .floating-controls.is-over-image .language-switcher button[aria-pressed="true"] {
-    background: rgba(255, 255, 255, 0.78);
-    color: #111;
+    background: rgba(255, 255, 255, 0.9);
+    color: #141416;
 }
 
 .floating-controls.is-over-image .theme-toggle {
-    border-color: rgba(255, 255, 255, 0.2);
     color: #fff;
+}
+
+.floating-controls.is-over-image .theme-toggle::before {
+    background: rgba(255, 255, 255, 0.26);
 }
 
 .language-switcher {
     display: flex;
+    gap: 2px;
     border: 0;
     background: transparent;
 }
 
 .language-switcher button {
-    min-width: 38px;
-    height: 36px;
-    padding: 0 9px;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 10px;
     border: 0;
-    border-right: 1px solid var(--line);
+    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--muted);
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 750;
+    font-size: 12.5px;
+    font-weight: 550;
+    transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 160ms var(--spring);
 }
 
-.language-switcher button:last-child {
-    border-right: 0;
+.language-switcher button:hover {
+    color: var(--text);
+}
+
+.language-switcher button:active {
+    transform: scale(0.94);
 }
 
 .language-switcher button[aria-pressed="true"] {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--blue);
+    color: #fff;
 }
 
 .theme-toggle {
+    position: relative;
     display: grid;
-    width: 40px;
-    height: 36px;
+    width: 36px;
+    height: 34px;
+    margin-left: 4px;
     padding: 0;
     place-items: center;
     border: 0;
-    border-left: 1px solid var(--line);
+    border-radius: 50%;
     background: transparent;
     color: var(--text);
     cursor: pointer;
+    transition: background-color 200ms var(--ease), transform 160ms var(--spring);
+}
+
+.theme-toggle::before {
+    position: absolute;
+    left: -3px;
+    width: 1px;
+    height: 16px;
+    background: var(--line);
+    content: "";
+}
+
+.theme-toggle:hover {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.theme-toggle:active {
+    transform: scale(0.92);
 }
 
 .theme-toggle svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;
-    stroke-width: 1.8;
+    stroke-width: 1.9;
 }
 
 .moon-icon {
@@ -187,13 +267,19 @@ img {
     display: block;
 }
 
+/* ==========================================================================
+   Hero — Flyme Alive Depth Split Layout
+   ========================================================================== */
 .hero {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(420px, 0.65fr);
-    min-height: 100vh;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+    align-items: center;
+    gap: 44px;
+    max-width: var(--max-width);
+    min-height: min(92vh, 840px);
+    margin: 0 auto;
+    padding: 44px 28px 36px;
 }
 
 .hero-copy {
@@ -201,304 +287,415 @@ img {
     z-index: 2;
     grid-column: 1;
     grid-row: 1;
-    align-self: center;
-    padding: 96px max(32px, calc((100vw - var(--max-width)) / 2));
-    padding-right: 40px;
+    padding: 20px 0;
 }
 
 .eyebrow {
-    margin: 0 0 22px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
+    margin: 0 0 14px;
+    color: var(--blue-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .hero h1 {
-    max-width: 850px;
     margin: 0;
-    font-size: clamp(72px, 8.7vw, 148px);
-    font-weight: 900;
-    letter-spacing: -0.075em;
-    line-height: 0.83;
+    font-size: clamp(46px, 5.6vw, 76px);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.hero h2 {
+    margin: 14px 0 0;
+    background: var(--aicy-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
 }
 
 .hero-summary {
-    max-width: 590px;
-    margin: 40px 0 24px;
-    font-size: clamp(18px, 1.6vw, 24px);
-    font-weight: 500;
+    max-width: 520px;
+    margin: 22px 0 26px;
+    color: var(--muted);
+    font-size: clamp(15.5px, 1.25vw, 18px);
+    font-weight: 420;
+    line-height: 1.72;
 }
 
+/* Live Clock Pill (Inspired by Flyme Control Center & Live Notifications) */
 .hero-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 38px;
+    gap: 8px 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 28px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
     color: var(--muted);
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 
+.hero-meta time {
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Flyme Pill Buttons */
 .button {
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    min-width: 190px;
-    padding: 15px 18px;
-    border: 2px solid var(--text);
-    font-size: 14px;
-    font-weight: 800;
-    transition: transform 150ms ease, box-shadow 150ms ease;
+    justify-content: center;
+    gap: 12px;
+    min-width: 152px;
+    height: 46px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    font-weight: 550;
+    transition: background-color 200ms var(--ease),
+        transform 180ms var(--spring),
+        box-shadow 220ms var(--ease);
 }
 
 .button:hover,
 .button:focus-visible {
-    box-shadow: var(--shadow);
-    transform: translate(-3px, -3px);
+    transform: translateY(-2px);
+}
+
+.button:active {
+    transform: scale(0.97);
 }
 
 .button-primary {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(21, 100, 237, 0.28);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+    background: var(--blue-hover);
+    box-shadow: 0 12px 28px rgba(21, 100, 237, 0.36);
 }
 
 .button-secondary {
-    background: transparent;
-    color: var(--text);
+    background: var(--blue-soft);
+    color: var(--blue-text);
 }
 
+.button-secondary:hover,
+.button-secondary:focus-visible {
+    background: color-mix(in srgb, var(--blue) 22%, var(--surface));
+}
+
+/* Hero Depth Wallpaper / Square Portrait Card */
 .hero-art {
     position: relative;
     grid-column: 2;
     grid-row: 1;
-    min-height: 100%;
+    justify-self: center;
+    width: min(100%, 460px);
+    aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: #202020 url("/assets/images/main.jpg") center center / cover no-repeat;
-    animation: hero-image-enter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    border-radius: 36px;
+    background: var(--surface) url("/assets/images/main.jpg") center center / cover no-repeat;
+    box-shadow: var(--shadow-float);
+    animation: hero-image-enter 900ms var(--ease) both;
 }
 
+.hero-art::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    content: "";
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Sections — Clean Breathing Room & Centered Flyme Hierarchy
+   ========================================================================== */
 .section {
     position: relative;
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    column-gap: 42px;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 120px 24px;
-    border-bottom: 1px solid var(--line);
+    padding: 54px 28px;
 }
 
 .section-index {
-    grid-row: 1 / span 2;
-    color: var(--muted);
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 14px;
+    display: none;
 }
 
 .section-heading {
-    margin-bottom: 54px;
+    margin-bottom: 28px;
 }
 
 .section-heading h2,
 .contact-panel h2 {
     margin: 0;
-    font-size: clamp(52px, 6.2vw, 92px);
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    line-height: 0.95;
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 540;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
 }
 
 .heading-wide {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-}
-
-.heading-wide .eyebrow {
-    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 24px;
 }
 
 .heading-wide p:last-child {
-    max-width: 330px;
+    max-width: 420px;
     margin: 0;
     color: var(--muted);
+    font-size: 14.5px;
 }
 
+/* ==========================================================================
+   About — Portrait Card + Flyme "我的手机" Spec Grid Card
+   ========================================================================== */
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    gap: 64px;
+    grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.14fr);
+    gap: 24px;
+    align-items: center;
 }
 
 .frame-image {
     position: relative;
-    min-height: 510px;
-    border: 1px solid var(--line);
-    background: var(--surface-raised);
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
     box-shadow: var(--shadow);
-}
-
-.frame-image::before {
-    position: absolute;
-    top: -12px;
-    left: -12px;
-    z-index: -1;
-    width: 42%;
-    height: 42%;
-    background: linear-gradient(135deg, var(--pink), var(--orange));
-    content: "";
 }
 
 .frame-image img {
     width: 100%;
     height: 100%;
-    min-height: 510px;
+    min-height: 420px;
     object-fit: cover;
+    transition: transform 520ms var(--ease);
+}
+
+.frame-image:hover img {
+    transform: scale(1.03);
 }
 
 .about-copy {
-    align-self: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-width: 0;
 }
 
 .lead {
-    margin: 0 0 42px;
-    font-size: clamp(22px, 2.2vw, 34px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
+    margin: 0;
+    padding: 24px 26px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    font-size: clamp(18px, 1.65vw, 22px);
+    font-weight: 480;
+    letter-spacing: -0.015em;
+    line-height: 1.55;
 }
 
+/* 2-Column Spec Grid Card (Matches Flyme About Phone specs) */
 .fact-list {
-    margin-bottom: 36px;
-    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+    padding: 24px 26px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow);
 }
 
 .fact-row {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 20px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 
 .fact-row span {
     color: var(--muted);
     font-size: 13px;
+    font-weight: 450;
 }
 
 .fact-row strong {
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 540;
+    line-height: 1.45;
 }
 
 .about-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px 28px;
+    gap: 12px;
 }
 
 .text-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-bottom: 1px solid currentColor;
-    font-size: 14px;
-    font-weight: 750;
+    padding: 11px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--blue-text);
+    font-size: 14.5px;
+    font-weight: 540;
+    transition: background-color 200ms var(--ease), transform 180ms var(--spring), box-shadow 200ms var(--ease);
 }
 
+.text-link::after {
+    content: "›";
+    font-size: 17px;
+    line-height: 1;
+    opacity: 0.72;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+    background: var(--blue-soft);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Recent Photos — Flyme Gallery Rounded Cards
+   ========================================================================== */
 .photo-grid {
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
-    gap: 24px;
+    gap: 18px;
 }
 
 .photo-card {
     margin: 0;
-    border: 1px solid var(--line);
+    overflow: hidden;
+    border-radius: var(--radius-card);
     background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+}
+
+.photo-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
 }
 
 .photo-card-large {
     grid-row: span 2;
+    display: flex;
+    flex-direction: column;
 }
 
 .photo-card img {
     width: 100%;
-    height: 300px;
+    height: 268px;
     object-fit: cover;
-    filter: saturate(0.82) contrast(1.04);
-    transition: filter 200ms ease;
+    transition: transform 520ms var(--ease);
 }
 
 .photo-card-large img {
-    height: calc(600px + 74px);
+    flex: 1;
+    min-height: 554px;
 }
 
 .photo-card:hover img {
-    filter: saturate(1) contrast(1.02);
+    transform: scale(1.03);
 }
 
 .photo-card figcaption {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 58px;
-    padding: 14px 18px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: 700;
+    min-height: 54px;
+    padding: 13px 20px;
+    font-size: 14.5px;
+    font-weight: 500;
 }
 
 .photo-card figcaption span:last-child {
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-inset);
     color: var(--muted);
-    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   Music Section — Flyme Media Card
+   ========================================================================== */
 .music-layout {
     display: grid;
-    grid-template-columns: minmax(260px, 0.65fr) minmax(500px, 1.35fr);
-    gap: 64px;
+    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+    gap: 24px;
     align-items: start;
 }
 
 .music-copy {
     position: sticky;
-    top: 116px;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
 }
 
 .player-window {
-    border: 1px solid var(--line);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-hover);
 }
 
 .window-bar {
-    display: grid;
-    grid-template-columns: auto 1fr;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    min-height: 48px;
-    padding: 0 15px;
+    min-height: 46px;
+    padding: 0 20px;
     border-bottom: 1px solid var(--line);
     color: var(--muted);
-    font-family: "SFMono-Regular", Consolas, monospace;
-    font-size: 11px;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
 }
 
 .window-dots {
     display: flex;
-    gap: 6px;
+    gap: 7px;
 }
 
 .window-dots i {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    background: var(--line);
 }
 
 .window-dots i:first-child {
@@ -526,121 +723,156 @@ img {
     border: 0;
 }
 
+/* ==========================================================================
+   Contact — Flyme Alive Twilight Frosted Panel
+   ========================================================================== */
 .contact-section {
-    max-width: none;
-    padding-right: max(24px, calc((100vw - var(--max-width)) / 2));
-    padding-left: max(24px, calc((100vw - var(--max-width)) / 2));
+    padding-top: 32px;
+    padding-bottom: 48px;
 }
 
 .contact-panel {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr minmax(360px, 0.65fr);
-    gap: 80px;
-    padding: 70px;
-    background: linear-gradient(135deg, #6b57ff 0%, #087cfa 52%, #21d789 130%);
+    grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr);
+    gap: 40px;
+    align-items: center;
+    padding: 48px 44px;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(114, 184, 230, 0.55), transparent 48%),
+        radial-gradient(circle at 86% 24%, rgba(105, 127, 255, 0.55), transparent 50%),
+        radial-gradient(circle at 68% 88%, rgba(192, 173, 178, 0.42), transparent 52%),
+        linear-gradient(145deg, #2D456E 0%, #3F577C 52%, #293954 100%);
     color: #fff;
-}
-
-.contact-panel .eyebrow {
-    color: rgba(255, 255, 255, 0.72);
+    box-shadow: var(--shadow-float);
 }
 
 .contact-panel h2 {
-    max-width: 700px;
-    font-size: clamp(46px, 5vw, 76px);
+    max-width: 440px;
+    color: #fff;
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 540;
+    line-height: 1.25;
 }
 
 .contact-links {
-    align-self: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
 }
 
 .contact-links a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-    font-size: 16px;
-    font-weight: 750;
-    transition: padding 150ms ease, background 150ms ease;
+    padding: 14px 18px;
+    border-radius: 15px;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #fff;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.contact-links a span:last-child {
+    opacity: 0.72;
+    transition: transform 180ms var(--ease), opacity 180ms;
 }
 
 .contact-links a:hover,
 .contact-links a:focus-visible {
-    padding-right: 12px;
-    padding-left: 12px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateX(3px);
 }
 
+.contact-links a:hover span:last-child {
+    opacity: 1;
+    transform: translate(2px, -2px);
+}
+
+/* ==========================================================================
+   Footer & Sakana Widget Integration
+   ========================================================================== */
 .site-footer {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 70px 24px 30px;
+    padding: 40px 28px 44px;
+    border-top: 1px solid var(--line);
 }
 
 .footer-main {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    gap: 32px;
     align-items: start;
-    padding-bottom: 60px;
+    padding-bottom: 28px;
 }
 
 .footer-main p {
-    max-width: 300px;
+    max-width: 360px;
     margin: 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 14.5px;
+    line-height: 1.65;
 }
 
 .friend-links {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: 13.5px;
 }
 
 .friend-links span {
+    width: 100%;
     margin-bottom: 4px;
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 550;
 }
 
 .friend-links a {
-    border-bottom: 1px solid transparent;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    transition: background-color 180ms var(--ease), color 180ms;
 }
 
 .friend-links a:hover {
-    border-color: currentColor;
+    background: var(--blue-soft);
+    color: var(--blue-text);
 }
 
 .sakana-notice {
     max-width: 900px;
-    margin: 18px 0 0;
+    margin: 12px 0 0;
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.75;
 }
 
 .sakana-notice a {
-    color: var(--text);
-    border-bottom: 1px solid var(--line);
+    color: var(--blue-text);
 }
 
 .sakana-notice a:hover {
-    border-color: var(--text);
+    text-decoration: underline;
 }
 
 body .sakana-redock {
     --sakana-redock-bg: var(--surface);
     --sakana-redock-fg: var(--text);
-    --sakana-redock-shadow: color-mix(in srgb, var(--text) 20%, transparent);
-    --sakana-redock-divider: color-mix(in srgb, var(--text) 22%, transparent);
+    --sakana-redock-shadow: rgba(0, 0, 0, 0.22);
+    --sakana-redock-divider: var(--line);
     z-index: 80;
 }
 
@@ -677,24 +909,26 @@ body .sakana-redock[data-character="chisato"] .sakana-widget-img::after {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
 }
 
+/* ==========================================================================
+   Alive Reveal & Entrance Motion
+   ========================================================================== */
 .js .scroll-reveal {
     opacity: 0;
-    transform: translateY(44px);
-    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(24px);
+    transition: opacity 560ms var(--ease), transform 560ms var(--ease);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js .scroll-reveal.reveal-from-left {
-    transform: translateX(-44px);
+    transform: translateX(-20px);
 }
 
 .js .scroll-reveal.reveal-from-right {
-    transform: translateX(44px);
+    transform: translateX(20px);
 }
 
 .js .scroll-reveal.is-visible {
@@ -703,7 +937,7 @@ a:focus-visible {
 }
 
 .js .photo-card.scroll-reveal {
-    transform: translateY(54px) scale(0.975);
+    transform: translateY(28px) scale(0.985);
 }
 
 .js .photo-card.scroll-reveal.is-visible {
@@ -711,29 +945,18 @@ a:focus-visible {
 }
 
 .hero-copy > * {
-    animation: hero-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-enter 640ms var(--ease) both;
 }
 
-.hero-copy > :nth-child(2) {
-    animation-delay: 80ms;
-}
-
-.hero-copy > :nth-child(3) {
-    animation-delay: 150ms;
-}
-
-.hero-copy > :nth-child(4) {
-    animation-delay: 220ms;
-}
-
-.hero-copy > :nth-child(5) {
-    animation-delay: 290ms;
-}
+.hero-copy > :nth-child(2) { animation-delay: 60ms; }
+.hero-copy > :nth-child(3) { animation-delay: 120ms; }
+.hero-copy > :nth-child(4) { animation-delay: 180ms; }
+.hero-copy > :nth-child(5) { animation-delay: 240ms; }
 
 @keyframes hero-enter {
     from {
         opacity: 0;
-        transform: translateY(28px);
+        transform: translateY(18px);
     }
     to {
         opacity: 1;
@@ -744,7 +967,7 @@ a:focus-visible {
 @keyframes hero-image-enter {
     from {
         opacity: 0;
-        transform: scale(1.06);
+        transform: scale(1.03);
     }
     to {
         opacity: 1;
@@ -752,110 +975,91 @@ a:focus-visible {
     }
 }
 
-@media (max-width: 1050px) {
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+@media (max-width: 960px) {
     .hero {
-        grid-template-columns: 1fr minmax(280px, 0.48fr);
-    }
-
-    .section {
-        grid-template-columns: 54px minmax(0, 1fr);
-        column-gap: 24px;
-    }
-
-    .about-grid,
-    .music-layout {
-        gap: 36px;
-    }
-
-    .contact-panel {
-        grid-template-columns: 1fr;
-        gap: 54px;
-        padding: 54px;
-    }
-}
-
-@media (max-width: 780px) {
-    html {
-        scroll-padding-top: 18px;
-    }
-
-    .floating-controls {
-        top: 12px;
-        right: 12px;
-        padding: 3px;
-    }
-
-    .language-switcher button {
-        min-width: 34px;
-        height: 36px;
-        padding: 0 7px;
-    }
-
-    .theme-toggle {
-        width: 38px;
-        height: 34px;
-    }
-
-
-    .hero {
-        display: flex;
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
         min-height: auto;
+        padding-top: 84px;
+        gap: 28px;
     }
 
     .hero-copy {
-        order: 1;
-        min-height: 640px;
-        padding: 86px 22px 72px;
-    }
-
-    .hero h1 {
-        font-size: clamp(62px, 20vw, 98px);
-    }
-
-    .hero-summary {
-        margin-top: 32px;
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0;
+        min-width: 0;
     }
 
     .hero-art {
-        order: 2;
-        min-height: 300px;
-    }
-
-    .section {
-        display: block;
-        padding: 86px 20px;
-    }
-
-    .section-index {
-        margin-bottom: 48px;
-    }
-
-    .section-heading {
-        margin-bottom: 42px;
-    }
-
-    .heading-wide {
-        display: block;
-    }
-
-    .heading-wide p:last-child {
-        margin-top: 20px;
+        grid-column: 1;
+        grid-row: 2;
+        width: min(100%, 400px);
     }
 
     .about-grid,
     .music-layout,
-    .photo-grid {
-        grid-template-columns: 1fr;
+    .contact-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .music-copy {
+        position: static;
+        min-width: 0;
+    }
+
+    .contact-panel {
+        padding: 36px 28px;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 720px) {
+    .floating-controls {
+        top: 12px;
+        right: 12px;
+        padding: 4px;
+    }
+
+    .language-switcher button {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 8px;
+    }
+
+    .theme-toggle {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hero {
+        padding: 76px 18px 24px;
+    }
+
+    .hero-art {
+        width: min(100%, 340px);
+        border-radius: 28px;
+    }
+
+    .section {
+        padding: 36px 18px;
     }
 
     .frame-image,
     .frame-image img {
-        min-height: 400px;
+        min-height: 320px;
     }
 
-    .about-copy {
-        padding-top: 14px;
+    .fact-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
     }
 
     .photo-card-large {
@@ -864,44 +1068,27 @@ a:focus-visible {
 
     .photo-card img,
     .photo-card-large img {
-        height: min(72vw, 460px);
-    }
-
-    .music-copy {
-        position: static;
+        height: min(68vw, 360px);
+        min-height: 0;
     }
 
     .player-scroll {
-        height: 410px;
-    }
-
-    .contact-section {
-        padding: 0;
-    }
-
-    .contact-section .section-index {
-        display: none;
+        height: 400px;
     }
 
     .contact-panel {
-        padding: 76px 22px;
-        border: 0;
-    }
-
-    .contact-panel h2 {
-        font-size: 50px;
+        padding: 32px 20px;
+        border-radius: 24px;
     }
 
     .site-footer {
-        padding: 64px 20px 28px;
+        padding: 32px 18px 36px;
     }
 
     .footer-main {
         grid-template-columns: 1fr;
-        gap: 34px;
-        padding-bottom: 46px;
+        gap: 24px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {

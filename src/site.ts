@@ -359,7 +359,7 @@ function applyTheme(theme: Theme): void {
   const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const safeTheme: Theme = theme === "light" ? "light" : "dark";
   root.dataset.theme = safeTheme;
-  themeMeta?.setAttribute("content", safeTheme === "dark" ? "#050505" : "#f7f7f7");
+  themeMeta?.setAttribute("content", safeTheme === "dark" ? "#232323" : "#F5F5F5");
   updateThemeLabel();
   storeValue("xiaotian-theme", safeTheme);
 }
