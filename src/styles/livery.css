@@ -1,68 +1,75 @@
-/* 模拟飞行涂装站页面（livery.html）— Flyme AIOS 2 样式 */
+/* 模拟飞行涂装站页面（livery.html）专属样式 */
 
 .livery-topbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 18px;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 24px 28px 8px;
-}
-
-.livery-topbar .brand-mark {
-    display: none;
+    padding: 34px 24px 26px;
 }
 
 .livery-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 22px;
     padding-right: 196px;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 750;
 }
 
 .livery-nav a {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 14px;
-    border-radius: var(--radius-pill);
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
     color: var(--muted);
-    transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
 
 .livery-nav a:hover,
-.livery-nav a:focus-visible {
-    background: var(--surface);
-    color: var(--text);
-}
-
+.livery-nav a:focus-visible,
 .livery-nav a[aria-current="page"] {
-    background: var(--surface);
+    border-color: currentColor;
     color: var(--text);
-    font-weight: 560;
-    box-shadow: var(--shadow);
 }
 
 /* ---------- 列表区与工具栏 ---------- */
 
 .livery-list-section {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 42px;
+    width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 32px 28px 54px;
+    padding: 120px 24px;
+    overflow: visible;
     scroll-margin-top: 20px;
+}
+
+.livery-list-section > .section-index {
+    position: static;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: auto;
+    margin: 0;
+}
+
+.livery-list-section > .section-heading,
+.livery-list-section > .livery-toolbar,
+.livery-list-section > .livery-result-line,
+.livery-list-section > .livery-grid,
+.livery-list-section > .livery-pagination {
+    grid-column: 2;
 }
 
 .livery-toolbar {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 20px;
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 .livery-filter {
@@ -74,61 +81,50 @@
 .livery-chip {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 9px 18px;
-    border: 0;
-    border-radius: var(--radius-pill);
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: var(--shadow);
     color: var(--text);
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 520;
-    transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 160ms var(--spring);
+    font-size: 13px;
+    font-weight: 750;
+    transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
 }
 
 .livery-chip:hover,
 .livery-chip:focus-visible {
-    background: var(--surface-hover);
-    transform: translateY(-1px);
-}
-
-.livery-chip:active {
-    transform: scale(0.96);
+    box-shadow: 4px 4px 0 color-mix(in srgb, var(--text) 18%, transparent);
+    transform: translate(-2px, -2px);
 }
 
 .livery-chip b {
     color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
+    font: 800 11px "SFMono-Regular", Consolas, monospace;
 }
 
 .livery-chip.is-active {
-    background: var(--blue);
-    color: #fff;
+    background: var(--text);
+    color: var(--bg);
 }
 
 .livery-chip.is-active b {
-    color: rgba(255, 255, 255, 0.82);
+    color: color-mix(in srgb, var(--bg) 65%, transparent);
 }
 
-/* Flyme 内嵌圆角搜索栏 */
 .livery-search {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: min(360px, 100%);
+    width: min(380px, 100%);
     min-width: 0;
-    height: 44px;
-    padding: 4px 6px 4px 14px;
-    border-radius: var(--radius-input);
-    background: var(--surface-inset);
-    transition: box-shadow 200ms var(--ease);
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
 }
 
 .livery-search:focus-within {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 45%, transparent);
+    border-color: var(--text);
 }
 
 .livery-search svg {
@@ -138,7 +134,7 @@
     fill: none;
     stroke: var(--muted);
     stroke-linecap: round;
-    stroke-width: 1.9;
+    stroke-width: 1.8;
 }
 
 .livery-search input {
@@ -156,42 +152,33 @@
 }
 
 .livery-search button {
-    height: 34px;
-    padding: 0 14px;
+    padding: 4px 0;
     border: 0;
-    border-radius: 10px;
-    background: var(--blue);
-    color: #fff;
+    border-bottom: 1px solid currentColor;
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 540;
-    flex-shrink: 0;
-    transition: background-color 180ms var(--ease);
-}
-
-.livery-search button:hover {
-    background: var(--blue-hover);
+    font-size: 12px;
+    font-weight: 750;
 }
 
 .livery-result-line {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin: 0 4px 24px;
+    gap: 16px;
+    margin: 0 0 38px;
     color: var(--muted);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font: 12px "SFMono-Regular", Consolas, monospace;
 }
 
 .livery-reset {
-    padding: 4px 12px;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--blue-soft);
-    color: var(--blue-text);
+    border-bottom: 1px solid currentColor;
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
-    font-size: 12.5px;
-    font-weight: 550;
+    font: inherit;
 }
 
 .livery-reset[hidden] {
@@ -202,8 +189,9 @@
 
 .livery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    justify-content: stretch;
+    gap: 16px;
     width: 100%;
     min-width: 0;
 }
@@ -214,16 +202,15 @@
     flex-direction: column;
     width: 100%;
     min-width: 0;
-    overflow: hidden;
-    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: var(--shadow);
-    transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 
 .livery-card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-3px);
+    border-color: var(--text);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--text) 16%, transparent);
+    transform: translate(-3px, -3px);
 }
 
 .livery-card-image {
@@ -232,12 +219,12 @@
     width: 100%;
     height: 180px;
     overflow: hidden;
+    border-bottom: 1px solid var(--line);
     background:
-        radial-gradient(circle at 22% 25%, rgba(114, 184, 230, 0.35), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(105, 127, 255, 0.25), transparent 55%),
+        linear-gradient(135deg, color-mix(in srgb, var(--pink) 25%, transparent), color-mix(in srgb, var(--blue) 18%, transparent)),
         var(--surface-raised);
-    color: var(--muted);
-    font-size: 42px;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    font-size: 48px;
 }
 
 .livery-card-image img {
@@ -245,13 +232,9 @@
     width: 100%;
     height: 180px;
     max-width: none;
+    background: var(--surface-raised);
     object-fit: cover;
     object-position: center;
-    transition: transform 420ms var(--ease);
-}
-
-.livery-card:hover .livery-card-image img {
-    transform: scale(1.03);
 }
 
 .livery-card-image img.is-broken {
@@ -263,18 +246,19 @@
     flex: 1;
     flex-direction: column;
     min-width: 0;
-    padding: 18px 20px 20px;
+    padding: 18px;
 }
 
 .livery-card-game {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
-    color: var(--blue-text);
-    font-size: 11.5px;
-    font-weight: 560;
-    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
+    overflow: hidden;
+    color: var(--muted);
+    font: 800 10px "SFMono-Regular", Consolas, monospace;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
     white-space: nowrap;
 }
 
@@ -284,23 +268,18 @@
     text-overflow: ellipsis;
 }
 
-.livery-card-game span:last-child {
-    color: var(--muted);
-}
-
 .livery-card h3 {
     max-width: 100%;
     margin: 0;
-    font-size: 17.5px;
-    font-weight: 550;
-    line-height: 1.38;
+    font-size: 19px;
+    line-height: 1.35;
     overflow-wrap: anywhere;
 }
 
 .livery-card-aircraft {
-    margin: 6px 0 16px;
+    margin: 8px 0 18px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
@@ -310,33 +289,29 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: auto;
-    padding-top: 12px;
+    margin-top: 20px;
+    padding-top: 13px;
     border-top: 1px solid var(--line);
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.4;
 }
 
 .livery-card-action {
-    padding: 6px 14px;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--blue-soft);
-    color: var(--blue-text);
+    border-bottom: 1px solid currentColor;
+    background: transparent;
+    color: var(--text);
     cursor: pointer;
-    font-size: 12.5px;
-    font-weight: 560;
-    transition: background-color 180ms var(--ease);
-}
-
-.livery-card-action:hover {
-    background: color-mix(in srgb, var(--blue) 26%, var(--surface));
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.4;
 }
 
 .livery-card-version {
     overflow: hidden;
     color: var(--muted);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
+    font: 11px "SFMono-Regular", Consolas, monospace;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -345,11 +320,9 @@
 .livery-empty {
     grid-column: 1 / -1;
     margin: 0;
-    padding: 56px 20px;
-    border-radius: var(--radius-card);
-    background: var(--surface);
+    padding: 62px 0;
     color: var(--muted);
-    font-size: 14px;
+    font: 13px "SFMono-Regular", Consolas, monospace;
     text-align: center;
 }
 
@@ -357,29 +330,23 @@
     display: flex;
     justify-content: center;
     gap: 8px;
-    margin-top: 32px;
+    margin-top: 38px;
 }
 
 .livery-page-button {
     min-width: 38px;
-    height: 38px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: var(--radius-pill);
+    padding: 9px 12px;
+    border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: var(--shadow);
     color: var(--text);
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 540;
-    font-variant-numeric: tabular-nums;
-    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    font: 12px "SFMono-Regular", Consolas, monospace;
 }
 
 .livery-page-button:hover,
 .livery-page-button.is-active {
-    background: var(--blue);
-    color: #fff;
+    background: var(--text);
+    color: var(--bg);
 }
 
 .livery-page-button:disabled {
@@ -387,7 +354,7 @@
     opacity: 0.4;
 }
 
-/* ---------- Flyme 详情弹窗 ---------- */
+/* ---------- 详情弹窗 ---------- */
 
 .livery-modal {
     position: fixed;
@@ -395,7 +362,7 @@
     z-index: 200;
     display: grid;
     place-items: center;
-    padding: 20px;
+    padding: 24px;
 }
 
 .livery-modal[aria-hidden="true"] {
@@ -405,100 +372,94 @@
 .livery-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(15, 20, 32, 0.56);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px);
 }
 
 .livery-modal-panel {
     position: relative;
     z-index: 1;
-    width: min(580px, 100%);
+    width: min(620px, 100%);
     max-height: 90vh;
     overflow: auto;
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: var(--shadow-float);
+    box-shadow: var(--shadow);
 }
 
 .livery-modal-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 34px;
-    height: 34px;
+    top: 12px;
+    right: 14px;
     border: 0;
-    border-radius: 50%;
-    background: var(--surface-inset);
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 20px;
-    line-height: 1;
-    display: grid;
-    place-items: center;
-    transition: background-color 160ms, color 160ms;
-}
-
-.livery-modal-close:hover {
+    background: transparent;
     color: var(--text);
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
 }
 
 .livery-detail {
-    padding: 32px;
+    padding: 40px 36px;
 }
 
 .livery-detail .eyebrow {
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 .livery-detail h2 {
-    max-width: 88%;
+    max-width: 90%;
     margin: 0;
-    font-size: clamp(24px, 3.2vw, 32px);
-    font-weight: 560;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    font-size: clamp(30px, 5vw, 56px);
+    line-height: 0.95;
 }
 
 .livery-detail p {
     color: var(--muted);
-    font-size: 14.5px;
-    line-height: 1.65;
 }
 
-/* 2 列参数卡（呼应 Flyme「我的手机」） */
 .livery-detail-meta {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px 20px;
-    margin: 22px 0;
-    padding: 18px 20px;
-    border-radius: 18px;
-    background: var(--bg);
+    margin: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.livery-detail-meta div {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .livery-detail-meta span {
     display: block;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .livery-detail-meta strong {
     display: block;
-    margin-top: 4px;
-    font-size: 15px;
-    font-weight: 540;
+    margin-top: 3px;
+    font-size: 14px;
 }
 
 .livery-downloads {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
-@media (max-width: 720px) {
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1050px) {
+    .livery-list-section {
+        grid-template-columns: 54px minmax(0, 1fr);
+        column-gap: 24px;
+    }
+}
+
+@media (max-width: 780px) {
     .livery-topbar {
-        padding: 66px 18px 8px;
+        padding: 68px 20px 18px;
     }
 
     .livery-nav {
@@ -506,7 +467,24 @@
     }
 
     .livery-list-section {
-        padding: 20px 18px 44px;
+        display: block;
+        padding: 86px 20px;
+    }
+
+    .livery-list-section > .section-index {
+        margin-bottom: 18px;
+    }
+
+    .livery-list-section > .section-heading {
+        margin-bottom: 36px;
+    }
+
+    .livery-list-section > .section-heading,
+    .livery-list-section > .livery-toolbar,
+    .livery-list-section > .livery-result-line,
+    .livery-list-section > .livery-grid,
+    .livery-list-section > .livery-pagination {
+        width: 100%;
     }
 
     .livery-toolbar {
@@ -514,16 +492,26 @@
         align-items: stretch;
     }
 
+    .livery-chip {
+        flex: 1;
+        justify-content: space-between;
+    }
+
     .livery-search {
         width: 100%;
     }
 
     .livery-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .livery-card-image,
+    .livery-card-image img {
+        height: 170px;
     }
 
     .livery-detail {
-        padding: 24px 20px;
+        padding: 34px 22px;
     }
 
     .livery-page .footer-main {
